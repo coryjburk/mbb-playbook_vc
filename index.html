@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eccles MBA · Consulting Interview Playbook</title>
+<meta name="application-version" content="1.2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -265,12 +266,30 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
 
+.print-only{display:none}
+.progress-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#progressStatus{min-height:1.5em;overflow-wrap:anywhere}
 @media print{
-  header.site,nav.tabs,.header-actions,.filterbar,.chiprow,.case-controls,.q .qtoggle,.cardactions,footer.site,.modal-overlay{display:none!important}
-  .panel{display:block!important;page-break-before:always}
-  .panel:first-of-type{page-break-before:avoid}
-  .q .body{display:block!important}.anspane{display:block!important}
-  body{background:#fff;font-size:11.5pt}.hero{background:#fff}
+  @page{margin:14mm}
+  header.site,nav.tabs,.header-actions,.filterbar,.chiprow,.case-nav,.case-controls,.q .qtoggle,.cardactions,.anstabs,footer.site,.modal-overlay,#qList,#qCount,.progress-actions,#progressStatus{display:none!important}
+  .print-only{display:block!important}
+  .panel{display:block!important;animation:none!important;break-before:page;page-break-before:always}
+  .panel:first-of-type{break-before:auto;page-break-before:auto}
+  .case,.case-collapsible,.q .body,.anspane{display:block!important;animation:none!important}
+  main{padding:0}.wrap{max-width:none;padding:0}
+  body{background:#fff;font-size:10.5pt;line-height:1.4;color:#1a1a1a}
+  .hero{background:#fff;padding:18px 20px}
+  .q,.case,.tbl-wrap,.exhibit{overflow:visible!important}
+  table{min-width:0;width:100%;font-size:10pt;table-layout:auto}
+  th,td{padding:6px 8px;overflow-wrap:anywhere}
+  thead{display:table-header-group}tr{break-inside:avoid}
+  .qhead,h2,h3,h4,.blk>b,.taglbl{break-after:avoid}
+  .anspane{font-size:10.5pt;margin:8px 0;break-inside:avoid}
+  .case .blk,.card,.fw,.mref,.bc,.rf,.comp,.src{break-inside:avoid}
+  .fw-grid,.math-ref,.bc-grid,.rf-grid,.dash-grid,.src-grid,.usage-grid{display:block}
+  .fw,.mref,.bc,.rf,.comp,.src{margin-bottom:10px}
+  .q,.case{padding:10px 12px;margin-bottom:12px}
+  .taglbl,.pill,thead th,.level-banner{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   a{color:#000;text-decoration:none}
 }
 </style>
@@ -385,6 +404,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
   <div class="chiprow" id="qDiff" style="margin-bottom:16px"></div>
   <p class="resultcount" id="qCount"></p>
   <div id="qList"></div>
+  <div id="qPrintList" class="print-only"></div>
 </div></section>
 
 <!-- ============ CASE LIBRARY ============ -->
@@ -452,10 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 <section class="panel" id="readiness" role="tabpanel"><div class="wrap">
   <div class="section-head"><div class="kicker">Module 08</div>
     <h2>MBB Interview Readiness Dashboard</h2>
-    <p>Your readiness is tracked from your actual practice — not self-scored. After each rep, generate the AI
-    coaching prompt, run it in ChatGPT or Claude, then paste the reply back in the practice window. The tool reads
-    the AI's competency scores and updates the dashboard below, accumulating across reps. Scores save in this
-    browser.</p></div>
+    <p>Readiness is estimated from AI coaching feedback on your practice responses. Generate a prompt, run it in ChatGPT or Claude, then paste the reply back into the practice window. Scores are stored in this browser. These coaching indicators are not validated hiring standards or a prediction of interview outcomes.</p></div>
   <div class="level-banner">
     <div><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#cdd6de;font-weight:700">Overall readiness</div>
       <div class="lvl" id="lvlName">Not yet assessed</div></div>
@@ -464,8 +481,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
   <div class="ladder" id="ladder"></div>
   <div class="muted-help" id="dashMeta" style="margin:10px 0 4px"></div>
   <div class="dash-grid" id="dashGrid"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn" id="dashReset">Reset scores</button>
+  <div class="card" id="evidenceGuide">
+    <div class="lab">Assessment evidence requirements</div>
+    <div id="evidenceNext" class="kv" aria-live="polite"></div>
+    <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Level</th><th>Index</th><th>Minimum reps</th><th>Coverage / safeguards</th></tr></thead><tbody>
+      <tr><td>Emerging</td><td>0+</td><td>3</td><td>4 of 8 competencies</td></tr>
+      <tr><td>Developing</td><td>45+</td><td>5</td><td>6 of 8 competencies</td></tr>
+      <tr><td>Interview-Ready</td><td>68+</td><td>10 distinct logged answers</td><td>All 8; at least 2 observations each</td></tr>
+      <tr><td>MBB-Caliber</td><td>85+</td><td>20 distinct logged answers</td><td>All 8; at least 3 observations each; every competency average at least 75</td></tr>
+    </tbody></table></div>
+    <p class="muted-help">Older scores remain in your averages. Only answers with a duplicate-check identifier count toward the two highest levels; older observations without such identifiers are excluded conservatively from their minimum observation counts. Your level is the highest tier for which all requirements are met.</p>
+  </div>
+  <div class="card">
+    <div class="lab">Progress backup and restore</div>
+    <p>Export your readiness score history, duplicate-check identifiers and saved practice notes as a JSON backup. Restore a backup on another browser or device. Import replaces the current progress rather than merging it; export your current progress first if you want to keep it. Backups contain personal notes, so keep them private.</p>
+    <div class="progress-actions">
+      <button class="btn primary" id="progressExport">Export progress (JSON)</button>
+      <button class="btn" id="progressImport">Import progress (JSON)</button>
+      <input type="file" id="progressFile" accept=".json,application/json" hidden aria-label="Choose progress backup">
+      <button class="btn" id="dashReset">Reset scores</button>
+    </div>
+    <div class="muted-help" id="progressStatus" role="status" aria-live="polite"></div>
   </div>
 </div></section>
 
@@ -489,7 +525,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 
 <footer class="site"><div class="wrap">
   <span>Full-Time MBA Program · David Eccles School of Business - MBA Career Coaching</span>
-  <span>Consulting Interview Playbook · Illustrative teaching content, not firm materials</span>
+  <span>Consulting Interview Playbook · Build 1.2 · Illustrative teaching content, not firm materials</span>
   <br><br>Developed by Cory Burk, Senior Manager, Program Management.<br>© 2026 University of Utah, David Eccles School of Business. All rights reserved.
 </div></footer>
 
@@ -513,6 +549,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
         <button class="btn primary" id="mGenerate">Generate AI coaching prompt</button>
         <button class="btn" id="mSave">Save note</button>
         <button class="btn" id="mClear">Clear</button>
+        <span class="muted-help" id="mNoteMsg" role="status" aria-live="polite"></span>
       </div>
       <div class="gen-out" id="mGenOut">
         <label style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Step 1 — copy this into ChatGPT or Claude</label>
@@ -2092,10 +2129,10 @@ const CONSULTING_REDFLAGS = [
 /* ---- READINESS COMPETENCIES ---- */
 const COMPETENCIES = ["Case structuring","Business judgment","Math accuracy","Synthesis","Fit / PEI storytelling","Executive presence","Communication clarity","Recommendation strength"];
 const LEVELS = [
-  {name:"Emerging", min:0, desc:"Candidate understands some concepts but needs significant practice and structure."},
-  {name:"Developing", min:45, desc:"Candidate shows promise but lacks consistency, synthesis, or business judgment."},
-  {name:"Interview-Ready", min:68, desc:"Candidate can handle most cases and behavioral questions with clear, structured, credible responses."},
-  {name:"MBB-Caliber", min:85, desc:"Candidate demonstrates strong structure, sharp math, excellent synthesis, mature judgment, and executive presence under pressure."}
+  {name:"Emerging", min:0, reps:3, coverage:4, observations:1, desc:"Candidate understands some concepts but needs significant practice and structure."},
+  {name:"Developing", min:45, reps:5, coverage:6, observations:1, desc:"Candidate shows promise but lacks consistency, synthesis, or business judgment."},
+  {name:"Interview-Ready", min:68, reps:10, coverage:8, observations:2, distinct:true, desc:"Candidate can handle most cases and behavioral questions with clear, structured, credible responses."},
+  {name:"MBB-Caliber", min:85, reps:20, coverage:8, observations:3, distinct:true, floor:75, desc:"Candidate demonstrates strong structure, sharp math, excellent synthesis, mature judgment, and executive presence under pressure."}
 ];
 
 /* ---- SOURCE LIBRARY (RSS) — verified status reflected; Action refreshes feeds.json ---- */
@@ -2241,12 +2278,45 @@ function renderRedflags(){$('#rfList').innerHTML=CONSULTING_REDFLAGS.map(r=>`<di
 
 /* ---- Readiness dashboard ---- */
 const DASH_KEY="eccles_mbb_readiness_v2";
-function loadDash(){try{return JSON.parse(localStorage.getItem(DASH_KEY))||{entries:0,comp:{}};}catch(e){return{entries:0,comp:{}};}}
-function saveDash(d){try{localStorage.setItem(DASH_KEY,JSON.stringify(d));return true;}catch(e){return false;}}
-function levelFor(avg){let l=LEVELS[0];for(const x of LEVELS)if(avg>=x.min)l=x;return l;}
+function emptyDash(){return {entries:0,comp:{},submissions:[]};}
+function isRecord(value){return value!==null&&typeof value==='object'&&!Array.isArray(value);}
+function validateDash(value){
+  if(!isRecord(value)||!Number.isSafeInteger(value.entries)||value.entries<0||!isRecord(value.comp))throw Error('Invalid readiness history.');
+  const comp={};let total=0;
+  for(const [label,history] of Object.entries(value.comp)){
+    if(!COMPETENCIES.includes(label)||!Array.isArray(history)||history.length>value.entries||history.some(n=>!Number.isInteger(n)||n<0||n>100))throw Error('Invalid competency history: '+label);
+    comp[label]=history.slice();total+=history.length;
+  }
+  if(total<value.entries)throw Error('Readiness rep count exceeds recorded observations.');
+  const submissions=value.submissions===undefined?[]:value.submissions;
+  if(!Array.isArray(submissions)||submissions.length>value.entries||submissions.some(k=>typeof k!=='string'||!/^v1:[0-9a-f]{16}$/.test(k))||new Set(submissions).size!==submissions.length)throw Error('Invalid or duplicate submission identifiers.');
+  return {entries:value.entries,comp,submissions:submissions.slice()};
+}
+function readDash(){const raw=localStorage.getItem(DASH_KEY);return raw===null?emptyDash():validateDash(JSON.parse(raw));}
+function loadDash(){try{return readDash();}catch(e){return null;}}
+function saveDash(d){try{localStorage.setItem(DASH_KEY,JSON.stringify(validateDash(d)));return true;}catch(e){return false;}}
 function compAvg(d,c){const a=(d.comp&&d.comp[c])||[];return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
+function assessReadiness(d){
+  const stats=COMPETENCIES.map(c=>({name:c,count:(d.comp[c]||[]).length,avg:compAvg(d,c)}));
+  const scored=stats.filter(s=>s.avg!==null);
+  const avg=scored.length?scored.reduce((sum,s)=>sum+s.avg,0)/scored.length:null;
+  const distinct=(d.submissions||[]).length,legacy=d.entries-distinct;
+  const requirements=LEVELS.map(level=>{
+    const count=level.distinct?distinct:d.entries;
+    const covered=stats.filter(s=>(level.distinct?Math.max(0,s.count-legacy):s.count)>=level.observations).length;
+    const gaps=[];
+    if(avg===null||avg<level.min)gaps.push('index of at least '+level.min);
+    if(count<level.reps)gaps.push((level.reps-count)+' more '+(level.distinct?'distinct logged answer(s)':'logged rep(s)'));
+    if(covered<level.coverage)gaps.push((level.coverage-covered)+' more competencies with at least '+level.observations+' observation(s)'+(level.distinct?' from duplicate-checked reps':''));
+    if(level.floor!==undefined){const weak=stats.filter(s=>s.avg===null||s.avg<level.floor);if(weak.length)gaps.push('average of at least '+level.floor+' in '+weak.map(s=>s.name).join(', '));}
+    return {level,gaps};
+  });
+  const qualified=requirements.filter(r=>!r.gaps.length);
+  const level=qualified.length?qualified[qualified.length-1].level:null;
+  return {avg,coverage:scored.length,distinct,legacy,level,next:requirements.find(r=>!level||r.level.min>level.min)||null};
+}
 function renderDash(){
-  const d=loadDash();
+  const stored=loadDash(),d=stored||emptyDash();
   $('#dashGrid').innerHTML=COMPETENCIES.map(c=>{
     const avg=compAvg(d,c);const n=((d.comp&&d.comp[c])||[]).length;
     const v=avg==null?0:Math.round(avg);
@@ -2256,19 +2326,14 @@ function renderDash(){
   updateLevel();
 }
 function updateLevel(){
-  const d=loadDash();const avgs=COMPETENCIES.map(c=>compAvg(d,c)).filter(v=>v!=null);
-  const meta=$('#dashMeta');
-  if(!avgs.length){
-    $('#lvlName').textContent='Not yet assessed';
-    $('#lvlDesc').textContent='Practice a question, generate the AI coaching prompt, run it in ChatGPT or Claude, then paste the reply back in the practice window. The tool reads the AI\u2019s scores and tracks your readiness here.';
-    $('#ladder').innerHTML=LEVELS.map(l=>`<span class="rung">${l.name}</span>`).join('');
-    if(meta)meta.textContent='';return;
-  }
-  const avg=avgs.reduce((a,b)=>a+b,0)/avgs.length;const lvl=levelFor(avg);
-  $('#lvlName').textContent=lvl.name;
-  $('#lvlDesc').textContent=lvl.desc+`  (Overall index: ${Math.round(avg)}/100)`;
-  $('#ladder').innerHTML=LEVELS.map(l=>`<span class="rung${l.name===lvl.name?' on':''}">${l.name}</span>`).join('');
-  if(meta)meta.textContent=`Based on ${d.entries||0} logged practice rep${(d.entries||0)!==1?'s':''}, scored by AI coaching feedback.`;
+  const d=loadDash(),meta=$('#dashMeta'),next=$('#evidenceNext');
+  if(!d){$('#lvlName').textContent='Progress unavailable';$('#lvlDesc').textContent='Stored scores could not be read. They have not been overwritten. Check browser storage before resetting or restoring.';$('#ladder').innerHTML='';meta.textContent='';next.textContent='';return;}
+  const a=assessReadiness(d),lvl=a.level;
+  $('#lvlName').textContent=lvl?lvl.name:a.avg===null?'Not yet assessed':'Insufficient evidence';
+  $('#lvlDesc').textContent=(lvl?lvl.desc:a.avg===null?'Complete a practice response and log AI coaching feedback.':'Keep practicing to meet the minimum evidence requirements.')+(a.avg===null?'':` (Observed index: ${a.avg.toFixed(1)}/100)`);
+  $('#ladder').innerHTML=LEVELS.map(l=>`<span class="rung${lvl&&l.name===lvl.name?' on':''}">${l.name}</span>`).join('');
+  meta.textContent=`${d.entries} logged reps | ${a.coverage}/8 competencies observed | ${a.distinct} duplicate-checked answers`+(a.legacy?` | ${a.legacy} legacy reps without duplicate identifiers`:'');
+  next.textContent=a.next?`Next level: ${a.next.level.name}. Still needed: ${a.next.gaps.join('; ')}.`:'All coaching thresholds met. Continue practicing across case and fit topics.';
 }
 /* Strict readiness import. Keep existing dashboard storage key and history. */
 function parseReadinessScores(text){
@@ -2376,7 +2441,7 @@ function openModal(){
   $('#mMeta').textContent=practiceCtx.meta;$('#mQuestion').textContent=practiceCtx.question;
   $('#mTitle').textContent=practiceCtx.kind==='case'?'Practice — Case':'Practice — Question';
   $('#mAnswer').value=loadNote(practiceCtx.question)||'';updateFiller();
-  $('#mGenOut').classList.remove('show');$('#mCopyMsg').textContent='';practiceCtx.submissionKey=null;
+  $('#mGenOut').classList.remove('show');$('#mCopyMsg').textContent='';$('#mNoteMsg').textContent='';practiceCtx.submissionKey=null;
   if($('#mFeedback'))$('#mFeedback').value='';if($('#mLogMsg'))$('#mLogMsg').textContent='';
   $('#modal').classList.add('open');setTimeout(()=>$('#mAnswer').focus(),50);
 }
@@ -2408,11 +2473,63 @@ $('#mRecord').addEventListener('click',()=>{
 
 /* Notes persistence */
 const NOTE_KEY="eccles_mbb_notes_v1";
-function loadNotes(){try{return JSON.parse(localStorage.getItem(NOTE_KEY))||{};}catch(e){return{};}}
+function validateNotes(value){
+  if(!isRecord(value))throw Error('Invalid saved notes.');
+  const out=Object.create(null);
+  for(const [key,note] of Object.entries(value)){
+    if(!key||['__proto__','constructor','prototype'].includes(key)||typeof note!=='string')throw Error('Invalid saved note.');
+    out[key]=note;
+  }
+  return out;
+}
+function readNotes(){const raw=localStorage.getItem(NOTE_KEY);return raw===null?Object.create(null):validateNotes(JSON.parse(raw));}
+function loadNotes(){try{return readNotes();}catch(e){return Object.create(null);}}
 function loadNote(q){return loadNotes()[q];}
-$('#mSave').addEventListener('click',()=>{const n=loadNotes();n[practiceCtx.question]=$('#mAnswer').value;
-  try{localStorage.setItem(NOTE_KEY,JSON.stringify(n));$('#mCopyMsg').textContent='Saved to this browser.';setTimeout(()=>$('#mCopyMsg').textContent='',2500);}catch(e){}});
+$('#mSave').addEventListener('click',()=>{
+  try{const n=readNotes();n[practiceCtx.question]=$('#mAnswer').value;localStorage.setItem(NOTE_KEY,JSON.stringify(n));$('#mNoteMsg').textContent='Note saved to this browser.';}
+  catch(e){$('#mNoteMsg').textContent='Could not save note. Existing notes have not been overwritten.';}
+});
 $('#mClear').addEventListener('click',()=>{$('#mAnswer').value='';updateFiller();invalidateGeneratedFeedback();});
+
+/* Versioned progress backup. Replace-only restore prevents duplicate merges. */
+const PROGRESS_FORMAT='eccles-mbb-progress',PROGRESS_VERSION=1,MAX_BACKUP_BYTES=10*1024*1024;
+function validateBackup(value){
+  if(!isRecord(value)||value.format!==PROGRESS_FORMAT||value.version!==PROGRESS_VERSION)throw Error('Unsupported backup format or version. Choose an Eccles MBB progress JSON file.');
+  return {readiness:validateDash(value.readiness),notes:validateNotes(value.notes)};
+}
+function makeBackup(){return {format:PROGRESS_FORMAT,version:PROGRESS_VERSION,exportedAt:new Date().toISOString(),readiness:readDash(),notes:readNotes()};}
+function restoreBackup(value){
+  const data=validateBackup(value);
+  const pairs=[[DASH_KEY,JSON.stringify(data.readiness)],[NOTE_KEY,JSON.stringify(data.notes)]];
+  const previous=pairs.map(([key])=>localStorage.getItem(key));
+  let written=0;
+  try{for(const [key,val] of pairs){localStorage.setItem(key,val);written++;}}
+  catch(e){
+    let rollbackFailed=false;
+    for(let i=written-1;i>=0;i--){try{if(previous[i]===null)localStorage.removeItem(pairs[i][0]);else localStorage.setItem(pairs[i][0],previous[i]);}catch(err){rollbackFailed=true;}}
+    throw Error(rollbackFailed?'Restore failed and rollback could not be completed. Keep your backup and check browser storage.':'Restore failed. Previous progress was preserved. Check available browser storage.');
+  }
+  return data;
+}
+function progressMessage(message){$('#progressStatus').textContent=message;}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('#progressExport').addEventListener('click',()=>{
+  try{const backup=makeBackup(),json=JSON.stringify(backup,null,2),blob=new Blob([json],{type:'application/json'});if(blob.size>MAX_BACKUP_BYTES)throw Error('Backup exceeds the 10 MB restore limit. Reduce saved notes before exporting.');downloadBlob(blob,'Eccles_MBB_Progress_'+new Date().toISOString().slice(0,10)+'.json');progressMessage('Backup prepared: '+backup.readiness.entries+' reps and '+Object.keys(backup.notes).length+' saved notes. Keep this file private.');}
+  catch(e){progressMessage('Export failed: '+e.message);}
+});
+$('#progressImport').addEventListener('click',()=>$('#progressFile').click());
+$('#progressFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{
+    if(file.size>MAX_BACKUP_BYTES)throw Error('Backup exceeds the 10 MB limit.');
+    const raw=JSON.parse(await file.text()),incoming=validateBackup(raw);
+    let current=null;try{current=makeBackup();}catch(err){}
+    const warning=current?`Replace your current progress (${current.readiness.entries} reps, ${Object.keys(current.notes).length} notes)`: 'Current progress could not be validated or exported. Replace the unreadable local progress';
+    if(!confirm(`${warning} with this backup (${incoming.readiness.entries} reps, ${Object.keys(incoming.notes).length} notes)? This is a replacement, not a merge. Cancel and export your current progress first if possible.`)){progressMessage('Import cancelled. No changes made.');return;}
+    restoreBackup(raw);renderDash();progressMessage('Progress restored: '+incoming.readiness.entries+' reps and '+Object.keys(incoming.notes).length+' notes.');
+  }catch(e){progressMessage('Import failed: '+e.message);}
+});
+window.addEventListener('storage',e=>{if(e.key===DASH_KEY||e.key===null)renderDash();});
 
 /* AI coaching prompt generator */
 $('#mGenerate').addEventListener('click',()=>{
@@ -2478,7 +2595,12 @@ $('#mLogFeedback').addEventListener('click',()=>{
 /* =================================================================
    HEADER ACTIONS + INIT
    ================================================================= */
-$('#btnPrint').addEventListener('click',()=>window.print());
+function renderPrintQuestions(){
+  $('#qPrintList').innerHTML=CONSULTING_QUESTIONS.map((q,i)=>`<article class="q"><div class="qhead"><div class="qnum">${i+1}</div><div class="qmain"><div class="qtext">${esc(q.question)}</div><div class="qmeta">${esc(q.id)} · ${esc(q.category)} · ${esc(q.difficulty)}</div></div></div><div class="body">${[['Conversational',q.conversational],['Deep dive',q.deepdive],['Coaching note',q.coaching],['Red flag',q.redFlag]].map(([label,answer])=>`<div class="anspane"><strong>${label}</strong><div>${esc(answer)}</div></div>`).join('')}</div></article>`).join('');
+}
+window.addEventListener('beforeprint',renderPrintQuestions);
+window.addEventListener('afterprint',()=>{$('#qPrintList').innerHTML='';});
+$('#btnPrint').addEventListener('click',()=>{renderPrintQuestions();window.print();});
 $('#btnDownload').addEventListener('click',()=>{const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Eccles_MBB_Consulting_Interview_Playbook.html';a.click();URL.revokeObjectURL(a.href);});
 
