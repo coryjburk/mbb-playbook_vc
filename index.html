@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eccles MBA · Consulting Interview Playbook</title>
-<meta name="application-version" content="1.2">
+<meta name="application-version" content="1.3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -129,7 +129,7 @@ main{padding:40px 0 90px}
 .anstabs{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 12px;border-bottom:1px solid var(--line)}
 .anstabs button{font-family:var(--sans);font-size:12.5px;font-weight:600;background:none;border:none;
   border-bottom:2px solid transparent;color:var(--muted);padding:8px 11px;cursor:pointer}
-.anstabs button[aria-selected=true]{color:var(--red-dark);border-bottom-color:var(--red)}
+.anstabs button[aria-pressed=true]{color:var(--red-dark);border-bottom-color:var(--red)}
 .anstabs button:hover{color:var(--ink)}
 .anspane{display:none;font-size:15px;color:var(--ink-soft);line-height:1.65}
 .anspane.show{display:block;animation:fade .2s ease}
@@ -266,12 +266,47 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
 
+/* Build 1.3: practice intelligence and accessible responsive controls */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.learning-tile{border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0;background:var(--panel-warm);overflow-wrap:anywhere}
+.learning-tile h4{margin:0 0 6px;font-size:15px;color:var(--slate)}
+.learning-tile p{font-size:14px;margin:6px 0 12px}
+.learning-tile .btn{width:100%;white-space:normal}
+.history-list{display:grid;gap:10px;margin:12px 0}
+.history-row{border:1px solid var(--line);border-radius:9px;padding:12px;overflow-wrap:anywhere}
+.history-row summary{cursor:pointer;font-weight:600;color:var(--slate)}
+.history-row dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0;font-size:14px}
+.history-row dd{margin:0;font-weight:600}
+.trend-label{font-size:13px;color:var(--muted);margin-top:5px}
+.history-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.history-actions select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}
+#practiceHome .learning-grid{margin-bottom:0}
+#practiceHome h3,#learningHistory h3,#learningTrends h3{margin-bottom:8px}
+.btn:focus-visible,.chip:focus-visible,nav.tabs button:focus-visible,.modal textarea:focus-visible,.filterbar input:focus-visible,.filterbar select:focus-visible{outline:3px solid var(--red-dark);outline-offset:2px}
+nav.tabs button:focus-visible{outline-offset:-4px}
+.q .qhead:focus-visible{outline-offset:-4px}
+body.modal-open{overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:720px){
+  .wrap{padding:0 14px}.brandbar{display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 14px;gap:9px}.brandtext{min-width:0}.brandtext .ti{font-size:14px}.brandtext .ey{font-size:10px;letter-spacing:.07em}
+  .header-actions{grid-column:1/-1;margin-left:0;justify-content:flex-end;flex-wrap:wrap}.header-actions .btn{min-height:44px;padding:8px 12px}
+  html{scroll-padding-top:180px}nav.tabs{padding:0 10px}nav.tabs button{padding:10px 12px;min-height:44px}main{padding:22px 0 48px}
+  .hero{padding:24px 20px}.hero p.lede{font-size:16px}.statrow{gap:14px 22px}.stat .n{font-size:26px}
+  .card,.case{padding:16px}.section-head h2{font-size:24px}.q .qhead{padding:12px 10px;gap:8px}.q .qmain{min-width:0;overflow-wrap:anywhere}.q .qtoggle{font-size:10px}.q .body{padding:0 12px 14px}
+  .filterbar .search{min-width:0;flex-basis:100%}.filterbar select{max-width:100%}.filterbar input,.filterbar select{min-height:44px;font-size:16px}
+  .btn,.chip,.anstabs button{min-height:44px}.case-nav{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding:3px}
+  .learning-grid{grid-template-columns:1fr}.level-banner{padding:16px}.level-banner .lvl{font-size:25px}
+  .modal-overlay{padding:8px;overscroll-behavior:contain}.modal .mhead{padding:16px 14px 0}.modal .mbody{padding:12px 14px 18px}.modal textarea,.gen-out textarea{font-size:16px}.modal .mclose{min-width:44px;min-height:44px}.modal .btn{white-space:normal}
+  .tbl-wrap{max-width:100%}.case .context{padding:12px}.progress-actions .btn{flex:1 1 150px}
+}
+@media(prefers-reduced-motion:reduce){.rec-dot,.anspane{animation:none!important}}
 .print-only{display:none}
 .progress-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #progressStatus{min-height:1.5em;overflow-wrap:anywhere}
 @media print{
   @page{margin:14mm}
-  header.site,nav.tabs,.header-actions,.filterbar,.chiprow,.case-nav,.case-controls,.q .qtoggle,.cardactions,.anstabs,footer.site,.modal-overlay,#qList,#qCount,.progress-actions,#progressStatus{display:none!important}
+  header.site,nav.tabs,.header-actions,.filterbar,.chiprow,.case-nav,.case-controls,.q .qtoggle,.cardactions,.anstabs,footer.site,.modal-overlay,#qList,#qCount,.progress-actions,#progressStatus,.learning-private{display:none!important}
   .print-only{display:block!important}
   .panel{display:block!important;animation:none!important;break-before:page;page-break-before:always}
   .panel:first-of-type{break-before:auto;page-break-before:auto}
@@ -307,7 +342,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
       <button class="btn primary" id="btnPrint">Print / Save PDF</button>
     </div>
   </div>
-  <nav class="tabs" role="tablist">
+  <nav class="tabs" role="tablist" aria-label="Playbook modules">
     <button data-tab="overview" aria-selected="true" role="tab">Overview</button>
     <button data-tab="questions" aria-selected="false" role="tab">Question Bank</button>
     <button data-tab="cases" aria-selected="false" role="tab">Case Library</button>
@@ -340,6 +375,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     </div>
   </div>
 
+  <div class="card learning-private" id="practiceHome">
+    <div class="lab">Your next practice</div><h3>Recommended for you</h3>
+    <p class="muted-help" id="recommendationIntro"></p>
+    <div class="learning-grid" id="recommendationGrid"></div>
+    <button class="btn" id="viewProgress" style="margin-top:12px">View my readiness and practice history</button>
+  </div>
   <div class="section-head"><div class="kicker">Start here</div>
     <h2>How to use this playbook</h2>
     <p>A self-serve technical companion for MBB case and fit preparation — and a structured drilling tool for
@@ -481,6 +522,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
   <div class="ladder" id="ladder"></div>
   <div class="muted-help" id="dashMeta" style="margin:10px 0 4px"></div>
   <div class="dash-grid" id="dashGrid"></div>
+  <div class="card learning-private" id="learningTrends">
+    <h3>Competency performance trends</h3>
+    <p class="muted-help">Compare the latest three scored observations with the preceding three for each competency. At least six observations are needed for a change estimate. Scores are AI coaching indicators, not standardized assessments.</p>
+    <div id="trendGrid" class="learning-grid"></div>
+  </div>
+  <div class="card learning-private" id="learningHistory">
+    <h3>Practice session history</h3>
+    <p class="muted-help" id="historySummary"></p>
+    <div class="history-actions"><label for="historyFilter">Practice type</label><select id="historyFilter"><option value="all">All sessions</option><option value="question">Questions</option><option value="case">Cases</option></select></div>
+    <div id="historyList" class="history-list"></div>
+    <button class="btn" id="historyMore" hidden>Show more sessions</button>
+  </div>
   <div class="card" id="evidenceGuide">
     <div class="lab">Assessment evidence requirements</div>
     <div id="evidenceNext" class="kv" aria-live="polite"></div>
@@ -494,7 +547,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
   </div>
   <div class="card">
     <div class="lab">Progress backup and restore</div>
-    <p>Export your readiness score history, duplicate-check identifiers and saved practice notes as a JSON backup. Restore a backup on another browser or device. Import replaces the current progress rather than merging it; export your current progress first if you want to keep it. Backups contain personal notes, so keep them private.</p>
+    <p>Export your readiness score history, dated practice sessions, duplicate-check identifiers and saved practice notes as a JSON backup. Restore a backup on another browser or device. Import replaces the current progress rather than merging it; export your current progress first if you want to keep it. Backups contain personal notes, so keep them private.</p>
     <div class="progress-actions">
       <button class="btn primary" id="progressExport">Export progress (JSON)</button>
       <button class="btn" id="progressImport">Import progress (JSON)</button>
@@ -525,7 +578,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 
 <footer class="site"><div class="wrap">
   <span>Full-Time MBA Program · David Eccles School of Business - MBA Career Coaching</span>
-  <span>Consulting Interview Playbook · Build 1.2 · Illustrative teaching content, not firm materials</span>
+  <span>Consulting Interview Playbook · Build 1.3 · Illustrative teaching content, not firm materials</span>
   <br><br>Developed by Cory Burk, Senior Manager, Program Management.<br>© 2026 University of Utah, David Eccles School of Business. All rights reserved.
 </div></footer>
 
@@ -538,11 +591,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     </div>
     <div class="mbody">
       <div class="qprompt"><span class="mtag" id="mMeta"></span><span id="mQuestion"></span></div>
-      <label style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Your answer (type or speak)</label>
+      <label for="mAnswer" style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Your answer (type or speak)</label>
       <textarea id="mAnswer" placeholder="Speak your answer aloud, or type it here. Aim for a structured, narrated response — exactly as you'd deliver it live."></textarea>
       <div class="voice-row">
         <button class="btn gold" id="mRecord">🎤 Start recording</button>
-        <span class="filler-meter" id="mFiller">Filler words: <b>0</b></span>
+        <span class="filler-meter" id="mFiller">Estimated hesitation fillers: <b>0</b></span>
         <span class="muted-help" id="mVoiceHelp"></span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -552,15 +605,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
         <span class="muted-help" id="mNoteMsg" role="status" aria-live="polite"></span>
       </div>
       <div class="gen-out" id="mGenOut">
-        <label style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Step 1 — copy this into ChatGPT or Claude</label>
+        <label for="mPrompt" style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Step 1 — copy this into ChatGPT or Claude</label>
         <textarea id="mPrompt" readonly></textarea>
         <button class="btn primary" id="mCopy" style="margin-top:8px">Copy prompt</button>
-        <span class="muted-help" id="mCopyMsg"></span>
+        <span class="muted-help" id="mCopyMsg" role="status" aria-live="polite"></span>
         <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-          <label style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Step 2 — paste the AI's full reply here to update your readiness</label>
+          <label for="mFeedback" style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700">Step 2 — paste the AI's full reply here to update your readiness</label>
           <textarea id="mFeedback" style="min-height:130px" placeholder="Paste the full ChatGPT/Claude response here, including the [READINESS SCORES] block. The tool reads the scores and updates your dashboard automatically."></textarea>
           <button class="btn primary" id="mLogFeedback" style="margin-top:8px">Log to readiness dashboard</button>
-          <span class="muted-help" id="mLogMsg"></span>
+          <span class="muted-help" id="mLogMsg" role="status" aria-live="polite"></span>
         </div>
       </div>
     </div>
@@ -2152,7 +2205,7 @@ const SOURCES = [
   {key:"oliverwyman", name:"Oliver Wyman Insights", site:"https://www.oliverwyman.com/our-expertise/insights.html", desc:"Financial services and industry strategy (link-only)."}
 ];
 
-const FILLERS = ["um","uh","er","ah","like","you know","kind of","sort of","basically","actually","literally","i mean","i guess","right","so yeah","kinda","sorta"];
+// Conservative hesitation markers; ordinary words are not counted.
 
 /* =================================================================
    RENDER HELPERS
@@ -2162,9 +2215,16 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 
 /* ---- Tabs ---- */
 const tabBtns=$$('nav.tabs button'); const panels=$$('.panel');
-function showTab(id){tabBtns.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
-  panels.forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});}
-tabBtns.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(id){
+  tabBtns.forEach(b=>{const active=b.dataset.tab===id;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;});
+  panels.forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'instant'});
+}
+tabBtns.forEach((b,i)=>{
+  b.id='tab-'+b.dataset.tab;b.setAttribute('aria-controls',b.dataset.tab);b.tabIndex=b.dataset.tab==='overview'?0:-1;
+  const panel=$('#'+b.dataset.tab);panel.setAttribute('aria-labelledby',b.id);panel.tabIndex=0;
+  b.addEventListener('click',()=>showTab(b.dataset.tab));
+  b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabBtns.length;else if(e.key==='ArrowLeft')n=(i+tabBtns.length-1)%tabBtns.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabBtns.length-1;else return;e.preventDefault();showTab(tabBtns[n].dataset.tab);tabBtns[n].focus();});
+});
 
 /* ---- Question Bank ---- */
 let qFilter={cat:"all",diff:"all",search:""};
@@ -2191,7 +2251,7 @@ function renderQuestions(){
         <div class="qtoggle">Reveal</div>
       </div>
       <div class="body">
-        <div class="anstabs">${panes.map((p,j)=>`<button data-pane="${p[0]}" aria-selected="${j===0}">${p[1]}</button>`).join('')}</div>
+        <div class="anstabs">${panes.map((p,j)=>`<button data-pane="${p[0]}" aria-pressed="${j===0}">${p[1]}</button>`).join('')}</div>
         ${panes.map((p,j)=>`<div class="anspane${j===0?' show':''}" data-pane="${p[0]}"><span class="taglbl ${p[2]}">${p[1]}</span><div>${p[3]}</div></div>`).join('')}
         <div class="cardactions"><button class="btn primary btn-practice" data-id="${q.id}">Practice this aloud</button></div>
       </div></div>`;
@@ -2205,17 +2265,17 @@ function wireQuestionCards(){
     h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
   });
   $$('#qList .anstabs button').forEach(b=>b.addEventListener('click',()=>{
-    const card=b.closest('.q');card.querySelectorAll('.anstabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    const card=b.closest('.q');card.querySelectorAll('.anstabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     card.querySelectorAll('.anspane').forEach(p=>p.classList.toggle('show',p.dataset.pane===b.dataset.pane));}));
   $$('#qList .btn-practice').forEach(b=>b.addEventListener('click',()=>openPractice(b.dataset.id)));
 }
 
 /* ---- Case Library ---- */
 function renderCases(){
-  $('#caseNav').innerHTML=CONSULTING_CASES.map((c,i)=>`<button class="chip${i===0?' active':''}" data-case="${c.id}">${String(i+1).padStart(2,'0')} · ${esc(c.caseType)}</button>`).join('');
+  $('#caseNav').innerHTML=CONSULTING_CASES.map((c,i)=>`<button class="chip${i===0?' active':''}" data-case="${c.id}" aria-pressed="${i===0}">${String(i+1).padStart(2,'0')} · ${esc(c.caseType)}</button>`).join('');
   $('#caseList').innerHTML=CONSULTING_CASES.map((c,i)=>caseHTML(c,i)).join('');
   $$('#caseNav .chip').forEach(ch=>ch.addEventListener('click',()=>{
-    $$('#caseNav .chip').forEach(x=>x.classList.remove('active'));ch.classList.add('active');
+    $$('#caseNav .chip').forEach(x=>{x.classList.toggle('active',x===ch);x.setAttribute('aria-pressed',x===ch);});
     $$('#caseList .case').forEach(el=>el.classList.toggle('show',el.id==='case-'+ch.dataset.case));}));
   $$('#caseList .btn-casepractice').forEach(b=>b.addEventListener('click',()=>openPracticeCase(b.dataset.id)));
 }
@@ -2230,9 +2290,9 @@ function caseHTML(c,i){
     <h3>${esc(c.title)}</h3>
     <div class="context"><b>Client context.</b> ${esc(c.clientContext)}</div>
     <div class="blk"><b>Interviewer prompt</b><div style="font-style:italic;color:var(--slate-soft)">"${esc(c.interviewerPrompt)}"</div></div>
-    <div class="case-controls"><button class="btn btn-casetoggle">Show full case walkthrough</button>
+    <div class="case-controls"><button class="btn btn-casetoggle" aria-expanded="false" aria-controls="walkthrough-${c.id}">Show full case walkthrough</button>
       <button class="btn primary btn-casepractice" data-id="${c.id}">Practice this case aloud</button></div>
-    <div class="case-collapsible" style="display:none">
+    <div class="case-collapsible" style="display:none" id="walkthrough-${c.id}">
       <div class="blk"><b>Candidate objectives</b>${li(c.candidateObjectives)}</div>
       <div class="blk"><b>Strong clarifying questions</b>${li(c.clarifyingQuestions)}</div>
       <div class="blk"><b>Suggested structure</b><div>${esc(c.suggestedStructure)}</div></div>
@@ -2247,7 +2307,7 @@ function caseHTML(c,i){
 }
 document.addEventListener('click',e=>{const t=e.target.closest('.btn-casetoggle');if(!t)return;
   const wrap=t.closest('.case').querySelector('.case-collapsible');const open=wrap.style.display!=='none';
-  wrap.style.display=open?'none':'block';t.textContent=open?'Show full case walkthrough':'Hide case walkthrough';});
+  wrap.style.display=open?'none':'block';t.setAttribute('aria-expanded',!open);t.textContent=open?'Show full case walkthrough':'Hide case walkthrough';});
 
 /* ---- Frameworks / Math / Fit / Battlecard / Red flags ---- */
 function renderFrameworks(){$('#fwList').innerHTML=CONSULTING_FRAMEWORKS.map(f=>`<div class="fw">
@@ -2278,7 +2338,7 @@ function renderRedflags(){$('#rfList').innerHTML=CONSULTING_REDFLAGS.map(r=>`<di
 
 /* ---- Readiness dashboard ---- */
 const DASH_KEY="eccles_mbb_readiness_v2";
-function emptyDash(){return {entries:0,comp:{},submissions:[]};}
+function emptyDash(){return {entries:0,comp:{},submissions:[],sessions:[]};}
 function isRecord(value){return value!==null&&typeof value==='object'&&!Array.isArray(value);}
 function validateDash(value){
   if(!isRecord(value)||!Number.isSafeInteger(value.entries)||value.entries<0||!isRecord(value.comp))throw Error('Invalid readiness history.');
@@ -2290,7 +2350,24 @@ function validateDash(value){
   if(total<value.entries)throw Error('Readiness rep count exceeds recorded observations.');
   const submissions=value.submissions===undefined?[]:value.submissions;
   if(!Array.isArray(submissions)||submissions.length>value.entries||submissions.some(k=>typeof k!=='string'||!/^v1:[0-9a-f]{16}$/.test(k))||new Set(submissions).size!==submissions.length)throw Error('Invalid or duplicate submission identifiers.');
-  return {entries:value.entries,comp,submissions:submissions.slice()};
+  const sessions=value.sessions===undefined?[]:value.sessions;
+  if(!Array.isArray(sessions)||sessions.length>submissions.length)throw Error('Invalid practice session history.');
+  const offset=submissions.length-sessions.length;
+  const normalized=sessions.map((session,i)=>{
+    if(!isRecord(session)||session.key!==submissions[offset+i]||typeof session.at!=='string'||!Number.isFinite(Date.parse(session.at))||new Date(session.at).toISOString()!==session.at||!isRecord(session.scores))throw Error('Invalid practice session.');
+    const id=session.promptId;
+    if(id!==null&&!CONSULTING_QUESTIONS.some(q=>q.id===id)&&!CONSULTING_CASES.some(c=>c.id===id))throw Error('Unknown practice prompt.');
+    const scores={};for(const [label,score] of Object.entries(session.scores)){
+      if(!COMPETENCIES.includes(label)||!Number.isInteger(score)||score<0||score>100)throw Error('Invalid session score.');scores[label]=score;
+    }
+    if(!Object.keys(scores).length)throw Error('Empty session scores.');
+    return {key:session.key,at:session.at,promptId:id,scores};
+  });
+  for(const c of COMPETENCIES){const dated=normalized.filter(x=>Object.hasOwn(x.scores,c)).map(x=>x.scores[c]);const all=comp[c]||[];
+    if(dated.length>all.length||dated.some((n,i)=>n!==all[all.length-dated.length+i])||all.length-dated.length>value.entries-normalized.length)throw Error('Session history does not match competency scores.');}
+  const datedTotal=normalized.reduce((n,x)=>n+Object.keys(x.scores).length,0);
+  if(total-datedTotal<value.entries-normalized.length)throw Error('Earlier rep count exceeds recorded observations.');
+  return {entries:value.entries,comp,submissions:submissions.slice(),sessions:normalized};
 }
 function readDash(){const raw=localStorage.getItem(DASH_KEY);return raw===null?emptyDash():validateDash(JSON.parse(raw));}
 function loadDash(){try{return readDash();}catch(e){return null;}}
@@ -2315,6 +2392,52 @@ function assessReadiness(d){
   const level=qualified.length?qualified[qualified.length-1].level:null;
   return {avg,coverage:scored.length,distinct,legacy,level,next:requirements.find(r=>!level||r.level.min>level.min)||null};
 }
+/* Practice intelligence: dated sessions are stored atomically with the score history. */
+const PRACTICE_MAP={
+  'Case structuring':['Q021','Q022','C01','C02'],
+  'Business judgment':['Q109','Q110','C04','C15'],
+  'Math accuracy':['Q102','Q103','C27','C30'],
+  'Synthesis':['Q111','Q113','C28','Q120'],
+  'Fit / PEI storytelling':['Q012','Q013','Q014','Q015'],
+  'Executive presence':['Q116','Q117','Q118','Q119'],
+  'Communication clarity':['Q115','Q113','Q119','Q011'],
+  'Recommendation strength':['Q112','Q114','C29','C30']
+};
+function practiceItem(id){const q=CONSULTING_QUESTIONS.find(x=>x.id===id);if(q)return {id,kind:'question',title:q.question};const c=CONSULTING_CASES.find(x=>x.id===id);return c?{id,kind:'case',title:c.title}:null;}
+function recommendPractice(d){
+  const ranked=COMPETENCIES.map((name,i)=>({name,i,avg:compAvg(d,name),count:(d.comp[name]||[]).length})).sort((a,b)=>(a.avg===null?0:1)-(b.avg===null?0:1)||(a.avg??0)-(b.avg??0)||a.count-b.count||a.i-b.i);
+  const attempts={};for(const x of d.sessions||[])if(x.promptId)attempts[x.promptId]=(attempts[x.promptId]||0)+1;
+  const targets=d.entries?ranked.slice(0,3):[ranked.find(r=>r.name==='Case structuring'),ranked.find(r=>r.name==='Fit / PEI storytelling'),ranked.find(r=>r.name==='Math accuracy')];
+  const used=new Set();return targets.map(r=>{
+    const ids=PRACTICE_MAP[r.name].filter(id=>!used.has(id)).sort((a,b)=>(attempts[a]||0)-(attempts[b]||0));const item=practiceItem(ids[0]);used.add(item.id);return {...r,...item};
+  });
+}
+function trendFor(d,name){
+  const scores=d.comp[name]||[],n=scores.length,mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  return {count:n,recent:n?mean(scores.slice(-3)):null,prior:n>=6?mean(scores.slice(-6,-3)):null,delta:n>=6?mean(scores.slice(-3))-mean(scores.slice(-6,-3)):null};
+}
+let historyLimit=10;
+function renderHistory(d){
+  const all=d.sessions||[],filter=$('#historyFilter').value||'all';
+  const rows=all.slice().reverse().filter(x=>filter==='all'||practiceItem(x.promptId)?.kind===filter);
+  $('#historySummary').textContent=`${all.length} dated session(s) | ${d.entries-all.length} earlier rep(s) without session details. Earlier scores still count toward your readiness; dates and prompts cannot be reconstructed.`;
+  $('#historyList').innerHTML=rows.slice(0,historyLimit).map(x=>{
+    const item=practiceItem(x.promptId),date=new Date(x.at).toLocaleString(),scores=Object.entries(x.scores);
+    return `<details class="history-row"><summary>${esc(item?.title||'Practice response')} · ${esc(date)}</summary><p class="muted-help">${esc(item?.kind||'Practice')} · ${scores.length} scored competencies</p><dl>${scores.map(([name,n])=>`<dt>${esc(name)}</dt><dd>${n}/100</dd>`).join('')}</dl>${item?`<button class="btn" data-practice-id="${item.id}">Practice again</button>`:''}</details>`;
+  }).join('')||'<p class="muted-help">No dated sessions in this view. Log AI feedback after a practice response to start your history.</p>';
+  $('#historyMore').hidden=rows.length<=historyLimit;
+}
+function renderLearning(d){
+  if(!d){$('#recommendationIntro').textContent='Progress is unavailable. Restore a valid backup or check browser storage.';$('#recommendationGrid').innerHTML='';$('#trendGrid').innerHTML='';$('#historySummary').textContent='Progress unavailable.';$('#historyList').innerHTML='';$('#historyMore').hidden=true;return;}
+  $('#recommendationIntro').textContent=d.entries?'Start with unassessed competencies, then the lowest observed averages. Suggestions favor less-practiced prompts.':'Start with three foundational practice targets. Log AI feedback to personalize your next session.';
+  $('#recommendationGrid').innerHTML=recommendPractice(d).map(r=>`<div class="learning-tile"><h4>${esc(r.name)}</h4><div class="muted-help">${r.avg===null?'Not yet assessed':`Observed average ${r.avg.toFixed(1)}/100 · ${r.count} observations`}</div><p>${esc(r.title)}</p><button class="btn primary" data-practice-id="${r.id}">Practice now<span class="sr-only">: ${esc(r.name)}</span></button></div>`).join('');
+  $('#trendGrid').innerHTML=COMPETENCIES.map(name=>{const t=trendFor(d,name);return `<div class="learning-tile"><h4>${esc(name)}</h4><div>${t.recent===null?'No scores yet':`Recent mean: <strong>${t.recent.toFixed(1)}/100</strong>`}</div><div class="trend-label">${t.delta===null?`${t.count}/6 observations needed for comparison`:`Previous mean ${t.prior.toFixed(1)} · Change ${t.delta>0?'+':''}${t.delta.toFixed(1)} pts`}</div></div>`;}).join('');
+  renderHistory(d);
+}
+$('#historyFilter').addEventListener('change',()=>{historyLimit=10;const d=loadDash();if(d)renderHistory(d);});
+$('#historyMore').addEventListener('click',()=>{historyLimit+=10;const d=loadDash();if(d)renderHistory(d);});
+$('#viewProgress').addEventListener('click',()=>{showTab('readiness');$('#tab-readiness').focus();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-practice-id]');if(!b)return;const item=practiceItem(b.dataset.practiceId);if(item)(item.kind==='case'?openPracticeCase:openPractice)(item.id);});
 function renderDash(){
   const stored=loadDash(),d=stored||emptyDash();
   $('#dashGrid').innerHTML=COMPETENCIES.map(c=>{
@@ -2323,7 +2446,7 @@ function renderDash(){
     return `<div class="comp"><div class="ctop"><h4>${esc(c)}</h4><span class="score">${avg==null?'—':v}</span></div>
     <div class="bar"><span style="width:${v}%"></span></div>
     <div class="muted-help">${n?`${n} rep${n!==1?'s':''} logged`:'No reps logged yet'}</div></div>`;}).join('');
-  updateLevel();
+  updateLevel();renderLearning(stored);
 }
 function updateLevel(){
   const d=loadDash(),meta=$('#dashMeta'),next=$('#evidenceNext');
@@ -2378,7 +2501,7 @@ function readinessSubmissionKey(question,answer){
   for(const ch of value){hash=BigInt.asUintN(64,(hash^BigInt(ch.codePointAt(0)))*1099511628211n);}
   return 'v1:'+hash.toString(16).padStart(16,'0');
 }
-function logReadiness(text,submissionKey){
+function logReadiness(text,submissionKey,promptId=null){
   const parsed=parseReadinessScores(text);
   if(!parsed.ok)return parsed;
   if(!submissionKey)return {ok:false,error:'Generate a coaching prompt from a nonempty answer first.'};
@@ -2394,12 +2517,13 @@ function logReadiness(text,submissionKey){
     if(!Array.isArray(history)||history.some(n=>!Number.isInteger(n)||n<0||n>100))return {ok:false,error:'Stored score history is invalid: '+label};
     comp[label]=[...history,score];
   }
-  const next={...d,comp,entries:(Number.isSafeInteger(d.entries)&&d.entries>=0?d.entries:0)+1,submissions:[...submissions,submissionKey]};
+  const session={key:submissionKey,at:new Date().toISOString(),promptId,scores:parsed.scores};
+  const next={...d,comp,entries:d.entries+1,submissions:[...submissions,submissionKey],sessions:[...d.sessions,session]};
   if(!saveDash(next))return {ok:false,error:'Could not save readiness scores. Check browser storage and try again.'};
   renderDash();
   return {ok:true,count:Object.keys(parsed.scores).length};
 }
-$('#dashReset').addEventListener('click',()=>{if(confirm('Reset all tracked readiness scores? This clears every logged rep.')){if(saveDash({entries:0,comp:{},submissions:[]})){renderDash();}else{alert('Could not reset readiness scores. Check browser storage.');}}});
+$('#dashReset').addEventListener('click',()=>{if(confirm('Reset all tracked readiness scores? This clears every logged rep.')){if(saveDash(emptyDash())){renderDash();}else{alert('Could not reset readiness scores. Check browser storage.');}}});
 
 /* ---- Sources / RSS ---- */
 async function renderSources(){
@@ -2424,31 +2548,49 @@ async function renderSources(){
 /* =================================================================
    PRACTICE MODAL + VOICE + FILLER + AI PROMPT GENERATOR
    ================================================================= */
-let practiceCtx=null, recog=null, recognizing=false;
+let practiceCtx=null, recog=null, recognizing=false, modalReturnFocus=null;
 function countFillers(text){
-  const t=' '+text.toLowerCase().replace(/[.,!?;:]/g,' ')+' ';let total=0;const breakdown={};
-  FILLERS.forEach(f=>{const re=new RegExp('\\b'+f.replace(/ /g,'\\s+')+'\\b','g');const m=t.match(re);if(m){total+=m.length;breakdown[f]=m.length;}});
+  const breakdown={};let total=0;
+  for(const match of String(text||'').matchAll(/\b(um+|uh+|erm+)\b/gi)){
+    const word=match[0].toLowerCase(),label=word.startsWith('uh')?'uh':word.startsWith('er')?'erm':'um';
+    breakdown[label]=(breakdown[label]||0)+1;total++;
+  }
   return {total,breakdown};
 }
 function updateFiller(){const {total,breakdown}=countFillers($('#mAnswer').value);
   const top=Object.entries(breakdown).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${k} (${v})`).join(', ');
-  $('#mFiller').innerHTML=`Filler words: <b>${total}</b>${top?` — ${top}`:''}`;practiceCtx&&(practiceCtx.fillers={total,breakdown});}
+  $('#mFiller').innerHTML=`Estimated hesitation fillers: <b>${total}</b>${top?` — ${top}`:''}`;practiceCtx&&(practiceCtx.fillers={total,breakdown});}
 function openPractice(id){const q=CONSULTING_QUESTIONS.find(x=>x.id===id);if(!q)return;
-  practiceCtx={kind:'question',meta:`${q.difficulty} · ${q.category}`,question:q.question,model:q.conversational};openModal();}
+  practiceCtx={kind:'question',promptId:q.id,meta:`${q.difficulty} · ${q.category}`,question:q.question,model:q.conversational};openModal();}
 function openPracticeCase(id){const c=CONSULTING_CASES.find(x=>x.id===id);if(!c)return;
-  practiceCtx={kind:'case',meta:`${c.caseType} · ${c.difficulty}`,question:`${c.title} — ${c.interviewerPrompt}`,model:c.strongAnswerPath};openModal();}
+  practiceCtx={kind:'case',promptId:c.id,meta:`${c.caseType} · ${c.difficulty}`,question:`${c.title} — ${c.interviewerPrompt}`,model:c.strongAnswerPath};openModal();}
 function openModal(){
   $('#mMeta').textContent=practiceCtx.meta;$('#mQuestion').textContent=practiceCtx.question;
   $('#mTitle').textContent=practiceCtx.kind==='case'?'Practice — Case':'Practice — Question';
   $('#mAnswer').value=loadNote(practiceCtx.question)||'';updateFiller();
   $('#mGenOut').classList.remove('show');$('#mCopyMsg').textContent='';$('#mNoteMsg').textContent='';practiceCtx.submissionKey=null;
   if($('#mFeedback'))$('#mFeedback').value='';if($('#mLogMsg'))$('#mLogMsg').textContent='';
-  $('#modal').classList.add('open');setTimeout(()=>$('#mAnswer').focus(),50);
+  modalReturnFocus=document.activeElement;
+  $('#modal').classList.add('open');document.body.classList.add('modal-open');
+  $$('header.site,main,footer.site').forEach(el=>{el.inert=true;});$('#mAnswer').focus();
 }
-function closeModal(){if(recognizing&&recog)recog.stop();$('#modal').classList.remove('open');}
+function closeModal(){if(!$('#modal').classList.contains('open'))return;
+  if(recog){const previous=recog;recog=null;recognizing=false;try{previous.abort();}catch(e){}$('#mRecord').textContent='🎤 Start recording';}
+  $('#modal').classList.remove('open');document.body.classList.remove('modal-open');$$('header.site,main,footer.site').forEach(el=>{el.inert=false;});
+  if(modalReturnFocus&&modalReturnFocus.isConnected)modalReturnFocus.focus();else $('#tab-'+($('.panel.active')?.id||'overview')).focus();modalReturnFocus=null;
+}
 $('#mClose').addEventListener('click',closeModal);
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.addEventListener('keydown',e=>{
+  if(!$('#modal').classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();closeModal();return;}
+  if(e.key==='Tab'){
+    const focusable=[...$('#modal').querySelectorAll('button,textarea,input,select,a[href],[tabindex]')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);
+    const first=focusable[0],last=focusable[focusable.length-1];if(!first)return;
+    if(e.shiftKey&&(document.activeElement===first||!$('#modal').contains(document.activeElement))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&(document.activeElement===last||!$('#modal').contains(document.activeElement))){e.preventDefault();first.focus();}
+  }
+});
 $('#mAnswer').addEventListener('input',()=>{updateFiller();invalidateGeneratedFeedback();});
 function invalidateGeneratedFeedback(){if(practiceCtx)practiceCtx.submissionKey=null;$('#mGenOut').classList.remove('show');$('#mFeedback').value='';$('#mLogMsg').textContent='';}
 
@@ -2456,19 +2598,19 @@ function invalidateGeneratedFeedback(){if(practiceCtx)practiceCtx.submissionKey=
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function setupVoice(){
   if(!SR){$('#mRecord').disabled=true;$('#mVoiceHelp').textContent='Voice input isn\u2019t supported in this browser — try Chrome. You can still type.';return;}
-  $('#mVoiceHelp').textContent='Tip: speak your full answer, then review the transcript and filler count.';
+  $('#mVoiceHelp').textContent='Tip: review the transcript. The filler estimate counts hesitation sounds such as um and uh only; speech recognition may omit them.';
 }
 $('#mRecord').addEventListener('click',()=>{
   if(!SR)return;
-  if(recognizing){recog.stop();return;}
-  recog=new SR();recog.lang='en-US';recog.continuous=true;recog.interimResults=true;
+  if(recognizing&&recog){try{recog.stop();}catch(e){}return;}
+  recog=new SR();const current=recog;recog.lang='en-US';recog.continuous=true;recog.interimResults=true;
   let base=$('#mAnswer').value?$('#mAnswer').value+' ':'';
-  recog.onstart=()=>{recognizing=true;$('#mRecord').innerHTML='<span class="rec-dot"></span>Stop recording';};
-  recog.onerror=()=>{$('#mVoiceHelp').textContent='Mic error or permission denied. You can still type your answer.';};
-  recog.onend=()=>{recognizing=false;$('#mRecord').textContent='🎤 Start recording';};
-  recog.onresult=e=>{let fin='',int='';for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr;else int+=tr;}
+  recog.onstart=()=>{if(recog!==current)return;recognizing=true;$('#mRecord').innerHTML='<span class="rec-dot"></span>Stop recording';};
+  recog.onerror=()=>{if(recog!==current)return;$('#mVoiceHelp').textContent='Mic error or permission denied. You can still type your answer.';};
+  recog.onend=()=>{if(recog!==current)return;recognizing=false;recog=null;$('#mRecord').textContent='🎤 Start recording';};
+  recog.onresult=e=>{if(recog!==current)return;let fin='',int='';for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr;else int+=tr;}
     if(fin)base+=fin+' ';$('#mAnswer').value=(base+int).trim();updateFiller();invalidateGeneratedFeedback();};
-  recog.start();
+  try{recognizing=true;recog.start();}catch(e){recognizing=false;recog=null;$('#mVoiceHelp').textContent='Could not start voice input. You can still type.';}
 });
 
 /* Notes persistence */
@@ -2492,9 +2634,9 @@ $('#mSave').addEventListener('click',()=>{
 $('#mClear').addEventListener('click',()=>{$('#mAnswer').value='';updateFiller();invalidateGeneratedFeedback();});
 
 /* Versioned progress backup. Replace-only restore prevents duplicate merges. */
-const PROGRESS_FORMAT='eccles-mbb-progress',PROGRESS_VERSION=1,MAX_BACKUP_BYTES=10*1024*1024;
+const PROGRESS_FORMAT='eccles-mbb-progress',PROGRESS_VERSION=2,MAX_BACKUP_BYTES=10*1024*1024;
 function validateBackup(value){
-  if(!isRecord(value)||value.format!==PROGRESS_FORMAT||value.version!==PROGRESS_VERSION)throw Error('Unsupported backup format or version. Choose an Eccles MBB progress JSON file.');
+  if(!isRecord(value)||value.format!==PROGRESS_FORMAT||![1,PROGRESS_VERSION].includes(value.version))throw Error('Unsupported backup format or version. Choose an Eccles MBB progress JSON file.');
   return {readiness:validateDash(value.readiness),notes:validateNotes(value.notes)};
 }
 function makeBackup(){return {format:PROGRESS_FORMAT,version:PROGRESS_VERSION,exportedAt:new Date().toISOString(),readiness:readDash(),notes:readNotes()};}
@@ -2537,7 +2679,7 @@ $('#mGenerate').addEventListener('click',()=>{
   if(!ans){$('#mCopyMsg').textContent='';alert('Enter or record an answer before generating coaching feedback.');return;}
   practiceCtx.submissionKey=readinessSubmissionKey(practiceCtx.question,ans);
   const f=countFillers(ans);
-  const fillerLine=f.total>0?`\nFiller words detected: ${f.total}${Object.keys(f.breakdown).length?` (${Object.entries(f.breakdown).map(([k,v])=>`${k}: ${v}`).join(', ')})`:''}.`:'\nNo notable filler words detected.';
+  const fillerLine=f.total>0?`\nEstimated hesitation fillers in transcript: ${f.total}${Object.keys(f.breakdown).length?` (${Object.entries(f.breakdown).map(([k,v])=>`${k}: ${v}`).join(', ')})`:''}.`:'\nNo explicit hesitation fillers detected in the transcript; this is not a measure of fluency.';
   const prompt=
 `[CONSULTING / MBB INTERVIEW COACHING — ECCLES MBA]
 
@@ -2587,7 +2729,7 @@ Recommendation strength: <0-100 or NA>
 $('#mCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mPrompt').value);$('#mCopyMsg').textContent='Copied — paste into ChatGPT or Claude.';}
   catch(e){$('#mPrompt').select();document.execCommand('copy');$('#mCopyMsg').textContent='Copied.';}setTimeout(()=>$('#mCopyMsg').textContent='',3000);});
 $('#mLogFeedback').addEventListener('click',()=>{
-  const result=logReadiness($('#mFeedback').value,practiceCtx&&practiceCtx.submissionKey);
+  const result=logReadiness($('#mFeedback').value,practiceCtx&&practiceCtx.submissionKey,practiceCtx&&practiceCtx.promptId);
   $('#mLogMsg').textContent=result.ok?`Logged ${result.count} competenc${result.count!==1?'ies':'y'} to your readiness dashboard. See the Readiness tab.`:result.error;
   if(result.ok)$('#mFeedback').value='';
 });
@@ -2601,13 +2743,17 @@ function renderPrintQuestions(){
 window.addEventListener('beforeprint',renderPrintQuestions);
 window.addEventListener('afterprint',()=>{$('#qPrintList').innerHTML='';});
 $('#btnPrint').addEventListener('click',()=>{renderPrintQuestions();window.print();});
-$('#btnDownload').addEventListener('click',()=>{const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});
+$('#btnDownload').addEventListener('click',()=>{const clean=document.documentElement.cloneNode(true);
+  for(const id of ['recommendationGrid','recommendationIntro','trendGrid','historyList','historySummary','dashGrid','dashMeta','lvlDesc','ladder','evidenceNext','progressStatus','mNoteMsg','mLogMsg','mCopyMsg','mQuestion','mMeta','mFiller']){const el=clean.querySelector('#'+id);if(el)el.textContent='';}
+  clean.querySelector('#lvlName').textContent='Not yet assessed';clean.querySelector('#modal').classList.remove('open');clean.querySelector('body').classList.remove('modal-open');clean.querySelectorAll('[inert]').forEach(el=>el.removeAttribute('inert'));
+  clean.querySelectorAll('textarea').forEach(el=>{el.value='';el.textContent='';});clean.querySelector('#mGenOut').classList.remove('show');clean.querySelector('#qPrintList').innerHTML='';
+  const blob=new Blob(['<!DOCTYPE html>\n'+clean.outerHTML],{type:'text/html'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Eccles_MBB_Consulting_Interview_Playbook.html';a.click();URL.revokeObjectURL(a.href);});
 
 function setStats(){$('#statQ').textContent=CONSULTING_QUESTIONS.length;$('#statC').textContent=CONSULTING_CASES.length;$('#statF').textContent=CONSULTING_FRAMEWORKS.length;}
 
 (function init(){
-  buildQControls();renderQuestions();renderCases();renderFrameworks();renderMath();renderFit();
+  showTab('overview');buildQControls();renderQuestions();renderCases();renderFrameworks();renderMath();renderFit();
   renderBattlecard();renderRedflags();renderDash();setupVoice();setStats();renderSources();
 })();
 </script>
