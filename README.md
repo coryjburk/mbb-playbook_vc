@@ -1,444 +1,157 @@
-# Interview Playbook - MBB Consulting
+# Consulting Interview Mastery
 
-> **Full-Time MBA Program · David Eccles School of Business · MBA Career Coaching**
-> A suite of self-contained, AI-powered interview-preparation tools for MBA students recruiting in finance, consulting, operations, and tech/product.
+**Free. Independent. Accessible.**
 
----
+A self-directed consulting interview preparation platform for students, aspiring consultants and professionals targeting McKinsey, Bain, BCG (MBB) and other strategy consulting roles.
 
-**▶ Live tool:**  **[Intv Playbook - MBB Consulting (vC)](https://coryjburk.github.io/mbb-playbook_vc/)**
+**[Launch the free platform](https://coryjburk.github.io/mbb-playbook_vc/)** | **[Read the User Manual](USER_MANUAL.md)**
 
----
+Current release: **Build 1.4.1** | Developed and owned by **Cory Burk**
 
+## 1. Purpose and access
 
-## Table of Contents
+Consulting Interview Mastery is designed to make structured, high-quality interview preparation available without a subscription, mandatory registration or paid API key. The core learning materials and practice tools are free to use. Optional AI feedback uses an external service such as ChatGPT or Claude, subject to that provider's access requirements and usage limits.
 
-1. [What This Is](#1-what-this-is)
-2. [The Four Tracks](#2-the-four-tracks)
-3. [What's Inside Each Playbook](#3-whats-inside-each-playbook)
-4. [The Shared Architecture](#4-the-shared-architecture)
-5. [How to Use a Playbook (Student Guide)](#5-how-to-use-a-playbook-student-guide)
-6. [Deploying to GitHub Pages](#6-deploying-to-github-pages)
-7. [Setting Up the Live Insights Feed](#7-setting-up-the-live-insights-feed)
-8. [Testing Locally](#8-testing-locally)
-9. [Building a New Track](#9-building-a-new-track)
-10. [File & Folder Structure](#10-file--folder-structure)
-11. [Technical Reference](#11-technical-reference)
-12. [For Advisors & Career Coaches](#12-for-advisors--career-coaches)
+The platform complements peer practice, career coaching and live mock interviews. Its teaching cases and sample answers are illustrative, not official firm materials. It is independent and is not affiliated with McKinsey, Bain or BCG. Readiness scores are coaching indicators, not validated hiring standards or predictions of interview outcomes.
 
----
+## 2. Learning modules
 
-## 1. What This Is
-
-The **Eccles Career OS** is a series of single-file HTML interview-preparation playbooks built for Eccles MBA students. Each tool is:
-
-- **Self-contained** — one `.html` file with inline CSS and JS; no build step, no backend, no paid infrastructure.
-- **Deployable anywhere** — works by double-clicking locally or hosting on GitHub Pages.
-- **AI-powered** — generates structured coaching prompts students run in ChatGPT or Claude, then pastes the AI's scores back to drive a readiness dashboard automatically.
-- **Private and persistent** — all progress (notes, readiness scores) saves in the student's browser via `localStorage`; nothing is stored on a server.
-
-Each tool is designed to **complement, not replace**, the behavioral and personal coaching advisors provide directly. Students use these tools for self-service technical depth and repetition; advisors focus their time on story, strategy, and mock interviews.
-
----
-
-## 2. The Four Tracks
-
-| Track | Audience | Practice Library | Top Readiness Level | Build Prompt |
-|---|---|---|---|---|
-| **MBB Consulting** | MBA students recruiting at McKinsey, Bain, BCG | 30 full cases | MBB-Caliber | `Build_Prompt_MBB_Consulting.md` |
-| **Investment Banking** | MBA students recruiting for IB Associate roles | 30 technical walk-throughs | Associate-Caliber | `Build_Prompt_Investment_Banking.md` |
-| **Product Management** | MBA students recruiting for PM / APM roles in tech | 30 open PM prompts | PM-Caliber | `Build_Prompt_Product_Management.md` |
-| **Operations / Supply Chain** | MBA students recruiting for Ops / SC Manager roles | 30 operational scenarios | Manager-Caliber | `Build_Prompt_Operations_Supply_Chain.md` |
-
-Each track shares the same engine, design system, and feature set. Only the domain content and readiness competencies change. See [Section 9](#9-building-a-new-track) for how to add a fifth track.
-
----
-
-## 3. What's Inside Each Playbook
-
-Every playbook has the same ten tabs. The content is domain-specific; the structure is identical.
-
-### Question Bank (120 questions)
-Ten questions across each of twelve domain-specific categories, spanning four difficulty levels: **Foundational → Core → Advanced → Expert**. Each question card has four reveal tabs:
-
-| Tab | What it shows |
+| Tab | Content and purpose |
 |---|---|
-| Conversational | A spoken-style model answer (how to say it in the room) |
-| Deep Dive | The structured technical depth — formulas, frameworks, trade-offs |
-| Coaching | A coach's note on delivery and how to elevate the answer |
-| Red Flag | What makes a recruiter or hiring manager wince |
+| Overview | Recommended practice, preparation sequence, four-week study plan and partner-round guidance |
+| Question Bank | 120 questions across 12 categories and four difficulty levels, with four answer perspectives per question |
+| Case Library | 30 consulting cases with client context, exhibits, math, walkthroughs and recommendations |
+| Frameworks | 20 consulting frameworks, including guidance on tailoring structures to the problem |
+| Case Math | 15 worked quantitative drills, formulas and guidance for narrating calculations |
+| Fit & PEI | 20 fit and personal experience interview prompts with story structures and coaching |
+| Battlecard | Quick-reference interview concepts, formulas and delivery guidance |
+| Red Flags | Common interview mistakes and practical fixes |
+| Readiness | Eight competency averages, evidence requirements, dated practice history, trends and progress backup |
+| Sources | Consulting and business insights, with RSS headlines where available and direct publisher links |
 
-### Practice Library (30 prompts)
-Thirty full practice scenarios — cases, technical walk-throughs, PM prompts, or operational scenarios depending on the track. Each includes: a realistic exhibit or data table, the analysis required, a strong-answer path, a final recommendation with key risk and next steps, likely follow-up probes, and a coaching note.
+## 3. Practice and coaching workflow
 
-### Frameworks (20)
-Domain-specific structures with guidance on how to **customize** them to the situation — not recite them. Each card covers when to use it, structure, a worked example, common mistakes, and how to make it your own.
+1. Choose a question or case and attempt your own response before studying the walkthrough.
+2. Compare your response with the model answer and coaching notes.
+3. Open the practice window and type or use supported browser speech recognition. Review the transcript and save a note if desired.
+4. Select **Generate AI coaching prompt**, then **Copy prompt**. Run it in an external AI service of your choice, such as ChatGPT or Claude.
+5. Paste the full reply into the Step 2 feedback field and select **Log to readiness dashboard**.
+6. Review the readiness dashboard, practice history and recommendations. Revise your answer and repeat.
 
-### Quant / Metrics Drills (15–18)
-The calculations candidates must perform cleanly under pressure: formulas, a worked example with real numbers, and how to verbalize the math aloud — because interviews are spoken, not written.
+AI feedback is optional. Users without an AI account can read all learning content, practice independently, save notes and use the model answers or a peer coach. New readiness scores require a valid feedback block. The platform does not call a paid AI API or provide an embedded AI interviewer.
 
-### Fit / Behavioral (20 prompts)
-Behavioral and motivation prompts with the STAR structure, what the interviewer is assessing, how to elevate it to the target firm's standard, and the red flags for each.
+For step-by-step instructions, see the [User Manual](USER_MANUAL.md).
 
-### Battlecard (15 groups)
-Quick-reference cards to review before every coffee chat and interview: must-know concepts, formula cheat sheets, opening checklists, power phrases, and last-minute review.
+## 4. Readiness and learning intelligence
 
-### Red Flags (20)
-The twenty most common mistakes — each with the specific mistake and a concrete fix.
+The dashboard tracks case structuring, business judgment, math accuracy, synthesis, fit / PEI storytelling, executive presence, communication clarity and recommendation strength. The overall observed index is the equally weighted mean of available competency averages. A level is awarded only when its score and evidence requirements are met.
 
-### Readiness Dashboard
-AI-scored, not self-scored. See [Section 5](#5-how-to-use-a-playbook-student-guide) for how the closed-loop works.
+| Level | Minimum index | Minimum practice reps | Coverage and safeguards |
+|---|---:|---:|---|
+| Emerging | 0 | 3 | 4 of 8 competencies |
+| Developing | 45 | 5 | 6 of 8 competencies |
+| Interview-Ready | 68 | 10 distinct logged answers | All 8; at least 2 qualifying observations each |
+| MBB-Caliber | 85 | 20 distinct logged answers | All 8; at least 3 qualifying observations each; each competency average at least 75 |
 
-### Sources (Live Feed)
-Current headlines from domain-relevant publications, updated automatically by a GitHub Action. Requires setup — see [Section 7](#7-setting-up-the-live-insights-feed).
+Before any scores are logged, the dashboard displays **Not yet assessed**. If scores exist but no tier qualifies, it displays **Insufficient evidence**. Legacy observations remain in averages; older reps without duplicate-check identifiers are conservatively excluded from the two highest tiers' minimum evidence counts.
 
----
+Recommendations prioritize unassessed competencies and lower observed averages, favoring less-practiced prompts within a curated mapping. Trends compare the latest three observations with the preceding three and require six observations. Dated session history records the prompt, date and scores for newly logged feedback; older sessions without metadata cannot be reconstructed.
 
-## 4. The Shared Architecture
+The parser requires one complete `[READINESS SCORES]` block with all eight labels, each appearing once, and integer scores from 0 to 100 or `NA`. At least one numeric score is required. Identical normalized question-and-answer submissions are rejected. This is a local duplicate check, not authentication or proof of independent assessment.
 
-The following is identical across all four tracks and should never be rebuilt when creating a new one — only the content arrays change.
+## 5. Privacy and portability
 
-### Engine
-- Pure vanilla JS — no frameworks, no bundler.
-- Content lives in typed JS arrays (`CONSULTING_QUESTIONS`, `CONSULTING_CASES`, etc.). Render functions loop over the arrays and write HTML.
-- A `$` (querySelector) helper and `esc()` (HTML-escaper) keep the code compact.
-- Every count displayed in the UI (hero stats, filter results) is derived from the arrays at runtime — nothing is hard-coded.
+- Notes, readiness history and session metadata are stored locally in the user's browser. No application account or central student database is required.
+- Voice input uses browser speech recognition, which may process audio through the browser provider. The app does not provide audio recording playback. The hesitation estimate counts explicit sounds such as um, uh and erm; it is not a fluency assessment.
+- Users who copy prompts into an external AI service are sharing their responses with that service. Avoid confidential employer, client or personal information. External services have their own privacy policies.
+- **Readiness > Export progress (JSON)** creates a private backup of scores, dated sessions, duplicate-check identifiers and saved notes. **Import progress (JSON)** validates and replaces current progress after confirmation; it does not merge backups.
+- The current backup schema is version 2 and accepts versions 1 and 2. The maximum backup size is 10 MB. Legacy storage and format identifiers are intentionally retained to preserve existing progress across releases.
+- Browser storage is not a permanent backup. Clearing site data, changing browsers or devices, or using private browsing can remove or isolate progress.
+- **Download** saves the HTML learning application, not a progress backup. **Print / Save PDF** prepares the educational content independently of active question filters and expands case walkthroughs. Review the browser print preview before saving; pagination varies by browser and settings.
 
-### Design System
+## 6. Technical architecture
 
-| Token | Value | Used for |
+The application is a static, single-file HTML application with inline CSS, vanilla JavaScript and seven educational content arrays. No bundler, application server, database or paid API is required. GitHub Pages hosts the application; a GitHub Actions workflow refreshes the RSS data file. Free hosting is subject to provider limits and policies.
+
+### Design system
+
+| Color | Hex | Role |
 |---|---|---|
-| Background | `#FBF9F6` | Page warm off-white |
-| Primary | `#CC0000` | Utah Red — headers, badges, accents |
-| Gold | `#c9a84c` | Rules, highlights, dot markers |
-| Slate | `#2C3A47` | Table headers, dark panels |
-| Display face | Source Serif 4 | Headings (Google Fonts) |
-| Body face | Source Sans 3 | Body text (Google Fonts) |
+| Charcoal | `#222222` | Header, primary text and dark panels |
+| Deep maroon | `#722F37` | Primary actions and emphasis |
+| Dark burgundy | `#50232A` | Active and hover states |
+| Graphite gray | `#62666D` | Secondary text |
+| Silver gray | `#E2E3E5` | Borders and dividers |
+| Soft stone | `#F5F5F4` | Page background |
+| White | `#FFFFFF` | Reading surfaces and cards |
+| Muted champagne | `#A68B5B` | Restrained decorative accents |
 
-### Practice Modal
-- **Web Speech API** — mic button, live transcription, editable transcript. Works in Chrome on `localhost` or `https://`. Does **not** work on `file://`.
-- **Filler-word counter** — tracks "um," "uh," "like," "you know," "sort of," "kind of," "basically," "right," "so," and "actually" in real time.
-- **Save note** — persists the student's answer to `localStorage` keyed by question text.
+Typography: Source Serif 4 for headings and Source Sans 3 for body text, with local font fallbacks. The application includes responsive layouts, keyboard navigation, labeled form controls and practice-dialog focus management. Formal accessibility compliance has not been independently certified.
 
-### AI Coaching (Copy/Paste Loop)
-The tool generates a structured coaching prompt embedding the question and the student's transcript. The student copies it and runs it in ChatGPT or Claude. The AI returns:
+### Repository layout
 
-1. Written feedback across structure, content, and delivery.
-2. A machine-readable score block in this **exact** format:
-
-```
-[READINESS SCORES]
-Competency name: <0-100 or NA>
-...
-[END READINESS SCORES]
-```
-
-The student pastes the full AI reply into the **Step 2** box in the practice window, clicks **Log to readiness dashboard**, and the tool parses and accumulates the scores.
-
-> **Why copy/paste and not a live API?** This approach keeps the tool free, host-anywhere, and requires no API key or paid infrastructure. All student responses stay in their own ChatGPT/Claude session — nothing passes through a server. A live-API version using a Vercel serverless proxy is possible as a future enhancement.
-
-### Closed-Loop Readiness Dashboard
-- Scores accumulate across reps — each practice session adds to the per-competency average.
-- The dashboard is **read-only** — the AI assesses, the tool tracks. No manual sliders.
-- An overall index drives one of four levels: **Emerging (0) → Developing (45) → Interview-Ready (68) → [Track-Caliber] (85)**.
-- A "Based on N logged reps" line keeps the picture honest.
-- The parser tolerates colon or dash separators, reordered lines, labels with or without punctuation, and `NA` (skipped).
-
-### Persistence
-- All data lives in `localStorage` — notes, readiness scores, and filter state.
-- **Export/Import** — students can download their progress as JSON and import it on another device.
-- Storage key is versioned (e.g., `eccles_mbb_readiness_v2`) so future updates don't collide.
-
----
-
-## 5. How to Use a Playbook (Student Guide)
-
-### The core practice loop
-
-**1 — Attempt first.** Read the question or case prompt and answer it *before* revealing anything. The struggle is the learning.
-
-**2 — Reveal and compare.** Open the card and read the Conversational answer, then the Deep Dive, Coaching note, and Red Flag. Notice the gap between yours and the model.
-
-**3 — Practice aloud.** Click **Practice this aloud**, then **Start recording** (or type). Interviews are spoken — train the spoken version. Watch the filler-word count.
-
-**4 — Get AI coaching (Step 1).** Click **Generate AI coaching prompt**, then **Copy prompt**, and paste it into ChatGPT or Claude. You'll get written feedback plus a scored readiness block.
-
-**5 — Feed it back (Step 2).** Copy the AI's **entire reply** and paste it into the **"Step 2 — paste the AI's reply"** box, then click **Log to readiness dashboard**. The tool reads the scores and updates your dashboard automatically. You never score yourself.
-
-**6 — Let the dashboard guide you.** Over reps, the Readiness tab accumulates AI scores across eight competencies. Let your lowest competency decide what you drill next — not your comfort zone.
-
-### Suggested 4-week plan
-
-| Week | Focus | Goal |
-|---|---|---|
-| 1 | Fit stories, basic structure, core question types | A clean "why [role]" and a structured answer to the most common prompt |
-| 2 | Intermediate cases/prompts, quant drills, frameworks | Drive a practice prompt confidently and do the math aloud |
-| 3 | Advanced cases/prompts, synthesis, behavioral depth | Synthesize (not summarize) and land a crisp recommendation |
-| 4 | Mocks, final-round scenarios, weakness repair | Interview-Ready or [Track]-Caliber across most competencies |
-
-### Tips
-
-- **Quantify everything.** If your answer has no numbers, it is not done.
-- **Synthesize, don't summarize.** Lead with the recommendation, then reasons, key risk, and next steps.
-- **Always do Step 2.** Pasting the AI's reply back is what builds your readiness picture — skip it and the dashboard stays empty.
-- **Customize frameworks.** Reciting a textbook framework is a red flag. Build the structure from the actual situation.
-- **Voice practice beats silent reading.** Use the mic, listen back, and watch your filler count fall.
-
----
-
-## 6. Deploying to GitHub Pages
-
-Every playbook deploys to GitHub Pages as a static site — no server, no config.
-
-### Step 1 — Create a repository
-1. Go to [github.com](https://github.com) and sign in.
-2. Click **+** → **New repository**. Name it (e.g., `consulting-playbook`). Set it to **Public**.
-3. Click **Create repository**.
-
-### Step 2 — Upload the root files
-Click **Add file → Upload files** and upload these four files to the **root** (do not put them in a subfolder):
-
-```
-Eccles_MBB_Consulting_Interview_Playbook.html
-feeds.json
-README.md
-Student_Guide.md
+```text
+mbb-playbook_vc/
+  index.html                       # Application
+  feeds.json                       # Generated RSS data
+  README.md                        # Product and technical documentation
+  USER_MANUAL.md                   # End-user instructions
+  scripts/
+    build_feeds.py                 # RSS processing
+  .github/
+    workflows/
+      update-feeds.yml             # Scheduled and manual feed refresh
 ```
 
-> **Important:** `feeds.json` must sit in the same folder as the HTML file or the Sources tab will not load.
+The application and `feeds.json` must be in the same directory. Documentation files do not affect the application runtime.
 
-### Step 3 — Add the two files that need folders
+## 7. Deployment and updates
 
-**File 1 — the feed script:**
-1. Click **Add file → Create new file**.
-2. In the name box type: `scripts/build_feeds.py` (the `/` creates the folder automatically).
-3. Paste the contents of your `build_feeds.py` file and click **Commit changes**.
+For the existing repository, upload a replacement `index.html` to the root of the `main` branch. Preserve `feeds.json`, `scripts/` and `.github/workflows/` unless intentionally updating the feed infrastructure. Documentation updates can be committed independently.
 
-**File 2 — the GitHub Action:**
-1. Click **Add file → Create new file**.
-2. In the name box type: `.github/workflows/update-feeds.yml`.
-3. Paste the contents of your `update-feeds.yml` file and click **Commit changes**.
+For a new public repository, upload the application and feed files using the structure above. In **Settings > Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save. Confirm the Pages deployment in **Actions** before opening the published URL.
 
-### Step 4 — Enable GitHub Pages
-1. Go to **Settings → Pages** (left sidebar).
-2. Set **Source** to **Deploy from a branch**, branch **main**, folder **/ (root)**.
-3. Click **Save**. Wait ~2 minutes, then refresh — your published URL appears at the top.
+For a rollback, revert the specific application commit or restore the previous version of `index.html`. Do not blindly revert the newest commit: automated feed updates may have occurred since the application release. Keep a private progress backup before testing older builds; older releases may not support the latest backup schema.
 
-Your playbook is live at:
-```
-https://<your-username>.github.io/<repo-name>/Eccles_MBB_Consulting_Interview_Playbook.html
-```
+## 8. Live insights feed
 
-> **Tip:** Rename the HTML file to `index.html` and the URL shortens to `https://<username>.github.io/<repo-name>/`.
+The **Update feeds** workflow is scheduled daily at 11:00 UTC and supports manual execution from **Actions > Update feeds > Run workflow**. It installs the Python `feedparser` dependency, runs `scripts/build_feeds.py` and commits `feeds.json` if changed. The workflow requests `contents: write` permission. Repository or organization policies must permit that write.
 
----
+The application fetches `./feeds.json` on load. If data is unavailable or an individual source has no working feed, the Sources tab falls back to publisher links. Check the displayed refresh timestamp and workflow status when troubleshooting. Third-party feed availability and publication access may vary.
 
-## 7. Setting Up the Live Insights Feed
+## 9. Local development and release checks
 
-The Sources tab shows current headlines from domain-relevant publications, refreshed automatically every 6 hours by a GitHub Action.
+From the repository root, start a local static server:
 
-### Step 1 — Enable workflow permissions
-1. Go to **Settings → Actions → General**.
-2. Under **Workflow permissions**, select **Read and write permissions**.
-3. Click **Save**.
-
-### Step 2 — Run the feed workflow
-1. Click the **Actions** tab at the top of the repo.
-2. On the left, click **Update insight feeds**.
-3. Click **Run workflow → Run workflow** (green button).
-4. Wait ~60 seconds. When the run shows a green checkmark, open the published playbook and visit the **Sources** tab — headlines should appear.
-
-### How it works
-The workflow runs `scripts/build_feeds.py` on a GitHub-hosted runner. That script fetches each publication's RSS feed server-side (bypassing the browser CORS restriction), writes the results to `feeds.json`, and commits the file back to the repo. The playbook reads `feeds.json` on load. Sources with no reliable public RSS show a **Visit** button linking directly to the publication.
-
----
-
-## 8. Testing Locally
-
-Voice input and live RSS feeds require the page to be served over `http://` — they do **not** work when the file is opened via `file://`. Everything else works by double-clicking.
-
-### Start a local server
-
-**Mac / Linux:**
 ```bash
-python3 -m http.server 8000
-```
-
-**Windows:**
-```
 python -m http.server 8000
 ```
 
-> **Opening a terminal in your folder on Windows:** Open File Explorer, navigate into the playbook folder, click the address bar, type `cmd`, press Enter.
+Use `python3` instead if required by your installation. Open `http://localhost:8000/` in a modern browser. Stop the server with Ctrl+C. A local server is recommended because opening an HTML file directly may restrict RSS requests, browser storage and microphone features.
 
-Then open in Chrome:
-```
-http://localhost:8000/Eccles_MBB_Consulting_Interview_Playbook.html
-```
+Before publishing an application change, verify:
 
-Press **Ctrl + C** to stop the server.
+- [ ] All ten modules render and question filters work.
+- [ ] All 120 questions, 30 cases and 20 frameworks are present; case calculations remain accurate.
+- [ ] Practice dialogs open and close, keyboard focus returns, and text practice works.
+- [ ] Supported voice input works with microphone permission; typing remains available.
+- [ ] Valid feedback logs once; invalid or duplicate feedback does not change scores.
+- [ ] Readiness evidence gates, history, trends and recommendations behave as expected.
+- [ ] Existing notes and scores survive refresh; JSON export and replacement import work with test data.
+- [ ] Print preview includes the full learning library, regardless of active filters, and excludes private practice details.
+- [ ] Mobile layouts and keyboard navigation remain usable.
+- [ ] Live feed refresh and link-only fallback work; the footer shows the intended release.
 
-### End-to-end test checklist
+Use disposable test progress for destructive operations such as import and reset. Report observed test results separately from planned checks.
 
-- [ ] All ten tabs load and render content
-- [ ] Category, difficulty, and search filters work in the Question Bank
-- [ ] Clicking a question reveals all four answer sub-tabs
-- [ ] Practice modal opens; mic records; filler-word counter increments
-- [ ] Generate AI coaching prompt produces a full prompt with a `[READINESS SCORES]` block
-- [ ] Pasting an AI reply and clicking **Log to readiness dashboard** updates the Readiness tab
-- [ ] Refreshing the page preserves readiness scores and saved notes
-- [ ] Sources tab loads headlines (requires `localhost` or `https://` and a completed feed run)
+## 10. Support and contributions
 
----
-
-## 9. Building a New Track
-
-A new track takes roughly **6–8 Claude sessions** with computer use enabled.
-
-### Pre-build decisions
-
-| Decision | Notes |
-|---|---|
-| Role and domain | Be specific: "FP&A / Corporate Finance," not just "finance" |
-| 12 question categories | Cover the domain's breadth; difficulty levels provide depth |
-| 30 library types | One per distinct scenario or problem type in that interview |
-| 8 readiness competencies | Named for what actually determines offer vs. ding |
-| 5–8 feed sources | Domain-relevant publications with public RSS |
-| Sub-function bias | Optional: e.g., "weight toward LevFin / LBOs" or "toward growth PM" |
-
-### Session structure
-
-| Session | Focus |
-|---|---|
-| 1 | Shell + engine: tabs, filter/search, modal, dashboard scaffolding |
-| 2–3 | Question Bank in batches of 10; validate after each |
-| 3–4 | Practice Library in batches of 5; validate after each |
-| 4 | Frameworks (all 20) + Quant drills (all in one batch) |
-| 5 | Behavioral module (two batches of 10) + Battlecard + Red Flags |
-| 6 | Full validation, banner removal, end-to-end test |
-
-### The nine swaps (from the build prompt)
-
-| Element | What to change |
-|---|---|
-| Role line | Domain-expert persona (banker, PM, ops leader, etc.) |
-| 12 categories | Domain-specific question topics |
-| 30-item library | Cases → walk-throughs / PM prompts / scenarios |
-| Quant drills | Case math → paper-LBO / metrics & estimation / ops formulas |
-| Behavioral module depth | People-management weight scales with seniority |
-| Frameworks | Domain toolkit (consulting / banking / PM / ops) |
-| 8 competencies | Named for what gets candidates cut in that domain |
-| Top-level label | MBB-Caliber / Associate-Caliber / PM-Caliber / Manager-Caliber |
-| Live feed sources | Domain-relevant RSS |
-
-### Build prompt files
-
-Ready-to-run build prompts for all four tracks live in `build-prompts/`. Copy the closest one, make the nine swaps above, and paste it into a fresh Claude session with computer use enabled.
+For defects, content corrections or feature suggestions, open an issue in the [GitHub repository](https://github.com/coryjburk/mbb-playbook_vc/issues). Include the build version, browser, steps to reproduce and expected behavior. Do not attach private notes or progress backups to a public issue.
 
 ---
 
-## 10. File & Folder Structure
+**Developed and owned by Cory Burk.**
 
-```
-eccles-career-os/
-│
-├── Eccles_MBB_Consulting_Interview_Playbook.html     ← playbook (one per track)
-├── feeds.json                                         ← live feed data (auto-updated)
-├── README.md                                          ← this file
-├── Student_Guide.md                                   ← student one-pager (markdown)
-├── Eccles_Consulting_Playbook_Student_Guide.pdf       ← student one-pager (PDF)
-├── Eccles_Career_OS_Series_Playbook.pdf               ← advisor series reference
-│
-├── scripts/
-│   └── build_feeds.py                                 ← RSS fetcher (run by the Action)
-│
-├── .github/
-│   └── workflows/
-│       └── update-feeds.yml                           ← GitHub Action (runs every 6h)
-│
-└── build-prompts/
-    ├── Build_Prompt_MBB_Consulting.md
-    ├── Build_Prompt_Investment_Banking.md
-    ├── Build_Prompt_Product_Management.md
-    └── Build_Prompt_Operations_Supply_Chain.md
-```
+© 2026 Cory Burk. All rights reserved.
 
-> **Root-level rule:** The HTML file and `feeds.json` must sit at the same level. The Sources tab fetches `feeds.json` relative to the HTML file's location.
-
----
-
-## 11. Technical Reference
-
-### Browser compatibility
-
-| Feature | Chrome | Firefox | Safari | Edge |
-|---|---|---|---|---|
-| All content tabs | ✅ | ✅ | ✅ | ✅ |
-| Practice modal (text) | ✅ | ✅ | ✅ | ✅ |
-| Voice / Web Speech API | ✅ | ❌ | ⚠️ partial | ✅ |
-| Live RSS feed | ✅ | ✅ | ✅ | ✅ |
-| localStorage | ✅ | ✅ | ✅ | ✅ |
-
-Chrome is recommended for voice practice. All other features work in any modern browser.
-
-### localStorage keys (MBB Consulting track)
-
-| Key | Contents |
-|---|---|
-| `eccles_mbb_readiness_v2` | `{ entries: N, comp: { [competency]: [score, score, ...] } }` |
-| `eccles_mbb_notes_v1` | `{ [question_text]: "student's saved answer" }` |
-
-Keys are versioned. If a future update changes the data shape, bump the version number to avoid stale-data collisions.
-
-### Readiness score parser (tolerates)
-- Colon or dash as the separator (`Synthesis: 72` or `Synthesis - 72`)
-- Reordered lines (sequence does not matter)
-- `NA` values (skipped — competency not scored for that rep)
-- Minor label variation (e.g., `Fit/PEI` vs. `Fit / PEI`)
-- Extra whitespace or trailing punctuation
-
-### GitHub Action schedule
-The feed update workflow runs on:
-- **Cron:** every 6 hours (`0 */6 * * *`)
-- **Manual trigger:** Actions → Update insight feeds → Run workflow
-
-Requires **Read and write permissions** under Settings → Actions → General → Workflow permissions.
-
-### Graceful degradation
-
-| Feature | No network | No mic | No AI |
-|---|---|---|---|
-| All content | ✅ Full access | ✅ Full access | ✅ Full access |
-| Voice practice | ✅ Type instead | ❌ Type instead | ✅ Full access |
-| AI coaching prompt | ✅ Generated locally | ✅ Generated locally | ❌ Copy prompt; run manually |
-| Readiness dashboard | ✅ Shows prior scores | ✅ Shows prior scores | ❌ No new scores logged |
-| Sources tab | ❌ Last cached feed | ✅ Full access | ✅ Full access |
-
----
-
-## 12. For Advisors & Career Coaches
-
-### What these tools do
-Each playbook gives students high-quality, technically deep, self-service preparation for the content-heavy parts of recruiting — question frameworks, practice libraries, quant drills, and AI-tracked readiness. Students can log hundreds of practice reps and receive scored feedback between advisor meetings.
-
-### What they don't do
-They don't replace the behavioral coaching, story development, firm targeting, resume review, networking strategy, or real mock interviews that advisors provide. They're designed so students arrive at advisor meetings having already done the technical groundwork — freeing advisor time for higher-value conversations.
-
-### Sharing a readiness snapshot
-Students can export their readiness data as JSON (**Readiness tab → Export**) and share it with an advisor before a session. The JSON shows per-competency averages and rep counts, giving the advisor a data-grounded starting point.
-
-### Advisor-recommended timeline
-
-| Timeframe | Advisor recommendation |
-|---|---|
-| Weeks 1–2 | Direct students to Question Bank (Fit & Behavioral first, then core technical) and the Battlecard tab |
-| Week 3 | Move to the Practice Library; ask students to share their readiness export before the next session |
-| Week 4 | Use advisor time for real mocks, story refinement, and firm-specific coaching; the tool handles the reps |
-| Ongoing | Encourage the Sources tab for current firm and industry news |
-
-### Suggesting improvements
-If a question answer is outdated, a framework needs updating, or a new case type should be added, raise a GitHub Issue in this repo or contact the MBA Career Coaching team directly. Content updates are a single array-object edit in the source file.
-
----
-
-_Developed by Cory Burk, Senior Manager, Program Management · Full-Time MBA Program · David Eccles School of Business.
-© 2026 University of Utah, David Eccles School of Business. All rights reserved. _
+Free access to the platform does not by itself grant permission to redistribute or relicense its content. Third-party names and linked materials remain the property of their respective owners.
